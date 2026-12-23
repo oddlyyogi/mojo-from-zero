@@ -9,7 +9,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 |---|---------|--------|
 | 1 | Why Is Python So Slow? | [chapters/01-why-is-python-so-slow](chapters/01-why-is-python-so-slow) |
 | 2 | Types That Make Code Fast | coming soon |
-| 3 | Build Your Own Image Type | coming soon |
+| 3 | Build Your Own Image Type | [chapters/03-build-your-own-image-type](chapters/03-build-your-own-image-type) |
 | 4 | Stop Copying Your Data | coming soon |
 | 5 | Many Pixels at Once | coming soon |
 | 6 | Put Every Core to Work | coming soon |
