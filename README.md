@@ -15,7 +15,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 | 6 | Put Every Core to Work | coming soon |
 | 7 | Use Python Libraries in Mojo | [chapters/07-use-python-libraries-in-mojo](chapters/07-use-python-libraries-in-mojo) |
 | 8 | Run It on Your GPU | coming soon |
-| 9 | When the GPU Is Slower | coming soon |
+| 9 | When the GPU Is Slower | [chapters/09-when-the-gpu-is-slower](chapters/09-when-the-gpu-is-slower) |
 | 10 | Let Claude Write the Mojo | coming soon |
 
 ## Run it
