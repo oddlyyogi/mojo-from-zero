@@ -10,7 +10,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 | 1 | Why Is Python So Slow? | [chapters/01-why-is-python-so-slow](chapters/01-why-is-python-so-slow) |
 | 2 | Types That Make Code Fast | [chapters/02-types-that-make-code-fast](chapters/02-types-that-make-code-fast) |
 | 3 | Build Your Own Image Type | [chapters/03-build-your-own-image-type](chapters/03-build-your-own-image-type) |
-| 4 | Stop Copying Your Data | coming soon |
+| 4 | Stop Copying Your Data | [chapters/04-stop-copying-your-data](chapters/04-stop-copying-your-data) |
 | 5 | Many Pixels at Once | [chapters/05-many-pixels-at-once](chapters/05-many-pixels-at-once) |
 | 6 | Put Every Core to Work | coming soon |
 | 7 | Use Python Libraries in Mojo | [chapters/07-use-python-libraries-in-mojo](chapters/07-use-python-libraries-in-mojo) |
