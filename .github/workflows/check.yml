@@ -1,0 +1,12 @@
+name: check
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install mojo==1.3.0 max==26.8.0 numpy==2.5.5 pillow==13.0.0
+      - run: ./check.sh

@@ -136,3 +136,33 @@ struct Blur[radius: Int](Copyable, Filter):
             var xx = min(max(x + i - Self.radius, 0), image.width - 1)
             total += image[xx, y, c] * self.weights[i]
         return total
+
+
+struct Sharpen[radius: Int](Copyable, Filter):
+    """Push every pixel away from its blurred neighborhood."""
+
+    var amount: Pixel
+    var blur: Blur[Self.radius]
+
+    def __init__(out self, amount: Pixel, sigma: Float64, workers: Int = 0):
+        self.amount = amount
+        self.blur = Blur[Self.radius](sigma, workers)
+
+    def name(self) -> String:
+        return "sharpen"
+
+    def run(self, mut image: Image, mut scratch: Image):
+        # Blur needs scratch for itself, so blur a copy of the photo.
+        var soft = image.copy()
+        self.blur.run(soft, scratch)
+
+        var src = soft.pixels.unsafe_ptr()
+        var dst = image.pixels.unsafe_ptr()
+
+        def push[lanes: Int](i: Int) {imm}:
+            var pixel = dst.unsafe_offset(i).unsafe_load[width=lanes]()
+            var blurred = src.unsafe_offset(i).unsafe_load[width=lanes]()
+            var sharp = pixel + (pixel - blurred) * self.amount
+            dst.unsafe_offset(i).unsafe_store(min(max(sharp, 0), 255))
+
+        vectorize[LANES](len(image.pixels), push)
