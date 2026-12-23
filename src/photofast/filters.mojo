@@ -1,9 +1,12 @@
 from std.algorithm import vectorize
 from std.math import exp
-from std.sys import simd_width_of
+from std.sys import num_physical_cores, simd_width_of
+
+from max.algorithm import parallelize
 
 from .image import Image, Pixel
 
+comptime BAND = 16
 comptime LANES = simd_width_of[Pixel]()
 
 
@@ -49,8 +52,10 @@ struct Bright(Copyable, Filter):
 struct Blur[radius: Int](Copyable, Filter):
     comptime count = 2 * Self.radius + 1
     var weights: Array[Pixel, Self.count]
+    var workers: Int
 
-    def __init__(out self, sigma: Float64):
+    def __init__(out self, sigma: Float64, workers: Int = 0):
+        self.workers = workers if workers > 0 else num_physical_cores()
         self.weights = Array[Pixel, Self.count](fill=0)
         var raw = List[Float64]()
         var total = 0.0
@@ -65,11 +70,21 @@ struct Blur[radius: Int](Copyable, Filter):
         return "blur"
 
     def run(self, mut image: Image, mut scratch: Image):
-        for c in range(3):
-            for y in range(image.height):
-                self.across(image, scratch, y, c)
-            for y in range(image.height):
-                self.down(scratch, image, y, c)
+        var height = image.height
+        var bands = (3 * height + BAND - 1) // BAND
+
+        def across_band(band: Int) {mut scratch, imm}:
+            var last = min((band + 1) * BAND, 3 * height)
+            for row in range(band * BAND, last):
+                self.across(image, scratch, row % height, row // height)
+
+        def down_band(band: Int) {mut image, imm}:
+            var last = min((band + 1) * BAND, 3 * height)
+            for row in range(band * BAND, last):
+                self.down(scratch, image, row % height, row // height)
+
+        parallelize(across_band, bands, self.workers)
+        parallelize(down_band, bands, self.workers)
 
     def across(self, image: Image, mut result: Image, y: Int, c: Int):
         """Blur one row left to right, several pixels at a time."""

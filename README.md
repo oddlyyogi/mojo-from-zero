@@ -13,7 +13,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 | 4 | Stop Copying Your Data | coming soon |
 | 5 | Many Pixels at Once | [chapters/05-many-pixels-at-once](chapters/05-many-pixels-at-once) |
 | 6 | Put Every Core to Work | coming soon |
-| 7 | Use Python Libraries in Mojo | coming soon |
+| 7 | Use Python Libraries in Mojo | [chapters/07-use-python-libraries-in-mojo](chapters/07-use-python-libraries-in-mojo) |
 | 8 | Run It on Your GPU | coming soon |
 | 9 | When the GPU Is Slower | coming soon |
 | 10 | Let Claude Write the Mojo | coming soon |
