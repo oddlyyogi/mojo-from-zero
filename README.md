@@ -11,7 +11,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 | 2 | Types That Make Code Fast | coming soon |
 | 3 | Build Your Own Image Type | [chapters/03-build-your-own-image-type](chapters/03-build-your-own-image-type) |
 | 4 | Stop Copying Your Data | coming soon |
-| 5 | Many Pixels at Once | coming soon |
+| 5 | Many Pixels at Once | [chapters/05-many-pixels-at-once](chapters/05-many-pixels-at-once) |
 | 6 | Put Every Core to Work | coming soon |
 | 7 | Use Python Libraries in Mojo | coming soon |
 | 8 | Run It on Your GPU | coming soon |
