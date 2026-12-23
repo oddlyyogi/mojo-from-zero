@@ -14,7 +14,7 @@ The root of this repository is the latest chapter's project. Each chapter's fini
 | 5 | Many Pixels at Once | [chapters/05-many-pixels-at-once](chapters/05-many-pixels-at-once) |
 | 6 | Put Every Core to Work | [chapters/06-put-every-core-to-work](chapters/06-put-every-core-to-work) |
 | 7 | Use Python Libraries in Mojo | [chapters/07-use-python-libraries-in-mojo](chapters/07-use-python-libraries-in-mojo) |
-| 8 | Run It on Your GPU | coming soon |
+| 8 | Run It on Your GPU | [chapters/08-run-it-on-your-gpu](chapters/08-run-it-on-your-gpu) |
 | 9 | When the GPU Is Slower | [chapters/09-when-the-gpu-is-slower](chapters/09-when-the-gpu-is-slower) |
 | 10 | Let Claude Write the Mojo | [chapters/10-let-claude-write-the-mojo](chapters/10-let-claude-write-the-mojo) |
 
